@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
-<title>단추 다섯</title>
+<title>당당당</title>
 <meta name="description" content="트럼프 카드 판에서 다섯 개를 잇는 온라인 보드게임. 2~6명, 개인전과 팀전.">
-<meta property="og:type" content="website"><meta property="og:title" content="단추 다섯, 같이 해요!"><meta property="og:description" content="링크를 누르고 아이디만 만들면 바로 참가할 수 있어요.">
+<meta property="og:type" content="website"><meta property="og:title" content="당당당, 같이 해요!"><meta property="og:description" content="링크를 누르고 아이디만 만들면 바로 참가할 수 있어요.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
 <style>
@@ -26,12 +26,12 @@ h1,h2,b.n{font-family:Jua,system-ui,sans-serif;font-weight:400}
 <symbol id="s4" viewBox="0 0 24 24"><path d="M1.2000000000000002 12q5-6 10 0-5 6-10 0Z" fill="#fff" stroke="currentColor" stroke-width="1.800"/><circle cx="6.2" cy="12" r="1.900" fill="currentColor"/><path d="M12.8 12q5-6 10 0-5 6-10 0Z" fill="#fff" stroke="currentColor" stroke-width="1.800"/><circle cx="17.8" cy="12" r="1.900" fill="currentColor"/></symbol>
 <symbol id="s5" viewBox="0 0 24 24"><path d="M7 12q5-6 10 0-5 6-10 0Z" fill="#fff" stroke="currentColor" stroke-width="1.800"/><circle cx="12" cy="12" r="1.900" fill="currentColor"/></symbol>
 <symbol id="knot" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.400"><path d="M12 3 21 12 12 21 3 12Z"/><path d="M7.500 7.500h9v9h-9Z"/></g></symbol>
-<symbol id="b0" viewBox="0 0 24 24"><circle cx="12" cy="13" r="10.500" fill="#0003"/><circle cx="12" cy="12" r="10.500" fill="#1f2a66"/><circle cx="12" cy="12" r="7.600" fill="#3546a0"/><g fill="#e8ebff"><circle cx="9.500" cy="9.500" r="1.500"/><circle cx="14.500" cy="9.500" r="1.500"/><circle cx="9.500" cy="14.500" r="1.500"/><circle cx="14.500" cy="14.500" r="1.500"/></g></symbol>
-<symbol id="b1" viewBox="0 0 24 24"><circle cx="12" cy="13" r="10.500" fill="#0003"/><circle cx="12" cy="12" r="10.500" fill="#b3152f"/><circle cx="12" cy="12" r="7.600" fill="#e63a4f"/><g fill="#fff0ee"><circle cx="8.800" cy="12" r="1.900"/><circle cx="15.200" cy="12" r="1.900"/></g></symbol>
-<symbol id="b2" viewBox="0 0 24 24"><circle cx="12" cy="13" r="10.500" fill="#0003"/><circle cx="12" cy="12" r="10.500" fill="#3b3036"/><circle cx="12" cy="12" r="8.800" fill="#fff"/><g fill="#3b3036"><circle cx="12" cy="8.800" r="1.600"/><circle cx="9" cy="14" r="1.600"/><circle cx="15" cy="14" r="1.600"/></g></symbol>
-<symbol id="b3" viewBox="0 0 24 24"><circle cx="12" cy="13" r="10.5" fill="#0003"/><circle cx="12" cy="12" r="10.5" fill="#0c5b3c"/><circle cx="12" cy="12" r="7.6" fill="#1c9a66"/><path d="M8 12h8M12 8v8" stroke="#e6fff3" stroke-width="2.4" stroke-linecap="round"/></symbol>
-<symbol id="b4" viewBox="0 0 24 24"><g fill="#d96a00"><circle cx="12" cy="6" r="5"/><circle cx="17.700" cy="10.100" r="5"/><circle cx="15.500" cy="16.900" r="5"/><circle cx="8.500" cy="16.900" r="5"/><circle cx="6.300" cy="10.100" r="5"/></g><circle cx="12" cy="12" r="6" fill="#ff9d2e"/><circle cx="12" cy="12" r="2" fill="#5a2a00"/></symbol>
-<symbol id="b5" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="20" rx="5" fill="#0003"/><rect x="2" y="2" width="20" height="20" rx="5" fill="#17131a"/><rect x="5" y="5" width="14" height="14" rx="3" fill="#463d4c"/><path d="M9 15l6-6" stroke="#fff" stroke-width="2.400" stroke-linecap="round"/></symbol>
+<symbol id="b0" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.2" fill="#2f49c4"/></symbol>
+<symbol id="b1" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.2" fill="#dc2b3f"/></symbol>
+<symbol id="b2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.2" fill="#8e44c9"/></symbol>
+<symbol id="b3" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.2" fill="#17925c"/></symbol>
+<symbol id="b4" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.2" fill="#f58a1f"/></symbol>
+<symbol id="b5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.2" fill="#1b1820"/></symbol>
 </defs></svg>
 <main>
 <style>
@@ -52,7 +52,7 @@ header{display:flex;align-items:center;gap:8px;margin-bottom:8px}h1{font-size:28
 .new svg.b{animation:pop .35s ease-out}@keyframes pop{from{transform:scale(1.900);opacity:0}}
 #thread{position:absolute;inset:5px;width:calc(100% - 10px);height:calc(100% - 10px);pointer-events:none;z-index:3}
 </style>
-<header><h1>단추 다섯</h1><button class="btn go" id="net">같이 하기</button><button class="btn" id="menu">새 게임</button></header>
+<header><h1>당당당</h1><button class="btn go" id="net">같이 하기</button><button class="btn" id="menu">새 게임</button></header>
 <div id="score"></div>
 <div id="wrap"><div id="board"></div><svg id="thread" viewBox="0 0 100 100" aria-hidden="true"></svg><div id="ban" role="status"></div>
 <div id="res" role="alert" hidden><h2 id="rt"></h2><p id="rs"></p><p id="rn"></p><div class="row"><button class="btn go" id="rgo"></button><button class="btn" id="rteam">팀 다시 고르기</button><button class="btn" id="rsee">판 보기</button></div></div></div>
@@ -105,10 +105,10 @@ ul{margin:0;padding-left:19px}li{margin-bottom:7px}
 <input class="txt" id="nick" maxlength="8" autocomplete="off" aria-label="아이디" placeholder="8자까지"><p id="iderr" role="alert" style="color:#a3122f;font-weight:700;min-height:24px;margin:6px 0 0"></p>
 <button class="btn go" id="idsave" style="margin-top:4px">이 아이디로 하기</button><button class="btn" id="idlater" style="width:100%;margin-top:8px">나중에</button></dialog>
 <dialog id="dhelp"><h2>규칙</h2><ul>
-<li>카드를 고르고, 같은 카드의 빈칸에 단추를 달아요. 같은 칸은 판에 두 개씩 있어요.</li>
-<li>손패는 2명이면 7장, 3~5명이면 6장, 6명이면 5장이에요. 한 장 내면 한 장이 자동으로 채워져요.</li><li>가로, 세로, 대각선으로 단추 5개를 이으면 한 줄이에요. 두 편이면 2줄, 세 편 이상이면 1줄을 먼저 완성하면 이겨요.</li><li>3판 2선승이에요. 먼저 2판을 이기면 최종 승리예요. 세 편 이상이면 2판을 이긴 편이 나올 때까지 해요.</li><li>내 차례가 아닐 때도 내 카드를 누르면 판에서 위치를 볼 수 있어요.</li><li>한 차례는 30초예요. 시간이 지나면 차례가 넘어가요.</li><li>팀전에서는 같은 편이 같은 단추를 쓰고, 편끼리 번갈아 둬요.</li>
-<li><b>눈이 두 개인 잭(J)</b>: 아무 빈칸에나 단추를 놓아요.</li><li><b>눈이 한 개인 잭(J)</b>: 상대 단추 하나를 떼요. 완성된 줄의 단추는 못 떼요.</li>
-<li>네 귀퉁이 매듭은 모두의 단추로 쳐요.</li><li>새 줄은 이미 완성한 줄과 단추를 1개까지만 함께 쓸 수 있어요.</li>
+<li>카드를 고르고, 같은 카드의 빈칸에 말을 놓아요. 같은 칸은 판에 두 개씩 있어요.</li>
+<li>손패는 2명이면 7장, 3~5명이면 6장, 6명이면 5장이에요. 한 장 내면 한 장이 자동으로 채워져요.</li><li>가로, 세로, 대각선으로 말 5개를 이으면 한 줄이에요. 두 편이면 2줄, 세 편 이상이면 1줄을 먼저 완성하면 이겨요.</li><li>3판 2선승이에요. 먼저 2판을 이기면 최종 승리예요. 세 편 이상이면 2판을 이긴 편이 나올 때까지 해요.</li><li>내 차례가 아닐 때도 내 카드를 누르면 판에서 위치를 볼 수 있어요.</li><li>한 차례는 30초예요. 시간이 지나면 차례가 넘어가요.</li><li>팀전에서는 같은 편이 같은 말을 쓰고, 편끼리 번갈아 둬요.</li>
+<li><b>눈이 두 개인 잭(J)</b>: 아무 빈칸에나 말을 놓아요.</li><li><b>눈이 한 개인 잭(J)</b>: 상대 말 하나를 떼요. 완성된 줄의 말은 못 떼요.</li>
+<li>네 귀퉁이 매듭은 모두의 말로 쳐요.</li><li>새 줄은 이미 완성한 줄과 말을 1개까지만 함께 쓸 수 있어요.</li>
 <li>두 칸이 모두 찬 카드는 한 차례에 한 번 새 카드로 바꿀 수 있어요.</li><li>처음 오면 아이디를 만들어요. 이 기기에 저장돼서 다음부터는 자동으로 쓰여요.</li><li>방장은 같이 하기 창에서 다른 사람을 강퇴할 수 있어요. 강퇴된 사람은 그 방에 다시 못 들어오고, 게임 중이면 컴퓨터가 이어서 둬요.</li><li>팀전은 시작하기 전에 원하는 팀을 고를 수 있어요. 자리가 꽉 찼으면 방장이 팀 이동으로 바꿔 줘요.</li><li>같이 하기: 방을 만들고 링크를 보내면 각자 기기에서 들어올 수 있어요. 시작한 뒤에 온 사람은 컴퓨터 자리를 이어받아요. 방장이 시작을 누르면 빈자리는 컴퓨터가 채워요.</li><li>판의 배치는 새 게임마다 달라요. 원하면 게임 중에 빈칸 카드가 섞이게 할 수도 있어요.</li></ul>
 <form method="dialog"><button class="btn go">알겠어요</button></form></dialog>
 </main>
@@ -122,7 +122,7 @@ let prev=[];let NET=null,DB=null,chain=Promise.resolve();
 let S,sel=-1,fresh=-1,timer=0,hist=[];
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const N=()=>+S.mode[1],T=()=>+S.mode[2],side=p=>p%T(),team=()=>T()<N(),ai=p=>NET?NET.ids[p]==='bot':S.mode[0]==='a'&&p>0,goal=()=>T()===2?2:1;
-const COL=['파랑','빨강','하양','초록','주황','검정'],HS=[0,0,7,6,6,6,5];
+const COL=['파랑','빨강','보라','초록','주황','검정'],HS=[0,0,7,6,6,6,5];
 const FMT=[['22','2명 (1:1)'],['33','3명 개인전'],['44','4명 개인전'],['55','5명 개인전'],['66','6명 개인전'],['42','4명 팀전 2:2'],['63','6명 팀전 2:2:2'],['62','6명 팀전 3:3']].map(([f,t])=>[f,t+' · '+HS[+f[0]]+'장씩']);
 const MIX=[['0','섞지 않기'],['1','한 바퀴 돌 때마다 섞기'],['2','매 차례 섞기']];
 /* 예전 저장본의 두 글자 모드를 새 형식으로 */
@@ -141,7 +141,7 @@ function fresh0(mode,lv,mix=0){
 }
 function moves(c,p){const o=[];for(let i=0;i<100;i++){if(S.bd[i]<0)continue;const a=S.at[i];if(c===49?a>=0&&a!==side(p)&&!S.lock[i]:a<0&&(c===48||S.bd[i]===c))o.push(i)}return o}
 const dead=c=>c<48&&!moves(c,S.turn).length;
-/* 창 하나에서 p의 단추 수. 다른 사람 단추가 있거나 잠긴 단추가 둘 이상이면 -1 */
+/* 창 하나에서 p의 말 수. 다른 사람 말이 있거나 잠긴 말이 둘 이상이면 -1 */
 function cnt(w,p,skip){let n=0,l=0;for(const i of w){if(i===skip)continue;if(S.bd[i]<0){n++;continue}if(S.at[i]===p){n++;l+=S.lock[i]}else if(S.at[i]>=0)return -1}return l>1?-1:n}
 const OWN=[1,5,25,140,9000],BLK=[0,2,10,60,3000];
 function best(p,noise){
@@ -158,8 +158,8 @@ function best(p,noise){
   }});return b}
 function play(h,i){
   const p=S.turn,t=side(p),c=S.hands[p][h];S.hands[p].splice(h,1);S.disc.push(c);S.last=i;fresh=i;
-  if(c===49){S.msg=sname(S.at[i])+'의 단추를 떼었어요.';S.at[i]=-1}
-  else{S.at[i]=t;S.msg=cn(S.bd[i])+' 칸에 단추를 달았어요.';
+  if(c===49){S.msg=sname(S.at[i])+'의 말을 떼었어요.';S.at[i]=-1}
+  else{S.at[i]=t;S.msg=cn(S.bd[i])+' 칸에 말을 놓았어요.';
     for(const w of AT[i])if(cnt(w,t)===5&&w.reduce((s,k)=>s+S.lock[k],0)<2){w.forEach(k=>S.lock[k]=1);S.lines.push({p:t,a:w[0],b:w[4]});S.msg='다섯 개를 이어 한 줄을 완성했어요!'}}
   S.msg=name(p)+(c>47?' ('+cn(c)+')':'')+': '+S.msg;draw(p);
   if(wins(t)>=goal()){S.win=t;if(++S.set[t]>=2)S.champ=t}else if(S.at.every((a,k)=>a>=0||S.bd[k]<0))S.win=-1;
@@ -198,16 +198,16 @@ function render(){
   const me=S.turn,H=S.hands[me],mine=mineNow(),who=viewer(),peek=peekNow(),pick=(mine||peek)&&sel>=0?S.hands[who][sel]:undefined,ok=pick===undefined?[]:moves(pick,who),spot=pick<48?S.bd.map((c,i)=>i).filter(i=>S.bd[i]===pick):[];
   const foc=document.activeElement?.dataset?.i;
   const sc=$('score');sc.className=(team()?'t':'')+(T()>2?' m':'');sc.style.gridTemplateColumns=`repeat(${T()===4?2:Math.min(T(),3)},minmax(0,1fr))`;
-  sc.innerHTML=Array.from({length:T()},(_,q)=>`<div class="${S.win===null&&q===side(me)||S.win===q?'on':''}">${use('b'+q)}<span>${S.hands.map((_,p)=>p).filter(p=>side(p)===q).map(p=>{const t=esc(name(p))+(NET&&NET.me===p?' (나)':'');return team()&&p===me&&S.win===null?`<u>${t}</u>`:t}).join(', ')}</span><b class="n">${wins(q)}/${goal()}줄<small aria-label="${S.set[q]}판 승리">${'●'.repeat(S.set[q])+'○'.repeat(Math.max(0,2-S.set[q]))}</small></b></div>`).join('');
+  sc.innerHTML=Array.from({length:T()},(_,q)=>`<div class="${S.win===null&&q===side(me)||S.win===q?'on':''}">${use('b'+q)}<span>${S.hands.map((_,p)=>p).filter(p=>side(p)===q).map(p=>{const t=esc(name(p))+(NET&&NET.me===p?' (나)':'');return team()&&p===me&&S.win===null?`<u>${t}</u>`:t}).join(', ')}</span><b class="n">${wins(q)}/${goal()}${T()>2?'':'줄'}<small aria-label="${S.set[q]}판 승리">${'●'.repeat(S.set[q])+'○'.repeat(Math.max(0,2-S.set[q]))}</small></b></div>`).join('');
   $('mix').textContent=S.win!==null||!S.mix?'':S.mix===2?'차례마다 빈칸 카드가 섞여요':`빈칸 카드 섞기까지 ${N()-S.n%N()}차례`;
   $('board').className=ok.length||spot.length?'dim':'';
-  $('board').innerHTML=S.bd.map((c,i)=>{const a=S.at[i];return `<button data-i="${i}" class="c ${c<0?'k':'t'+(c/12|0)}${ok.includes(i)?' ok':spot.includes(i)?' at':''}${i===S.last?' last':''}${i===fresh?' new':''}${prev.length&&prev[i]!==c?' mx':''}" aria-label="${c<0?'매듭':cn(c)+(a<0?', 빈칸':', '+esc(sname(a))+' 단추')}">${c<0?use('knot','s'):`<b class="n">${RK[c%12]}</b>${use('s'+(c/12|0),'s')}`}${a>=0?use('b'+a,'b'):''}</button>`}).join('');
+  $('board').innerHTML=S.bd.map((c,i)=>{const a=S.at[i];return `<button data-i="${i}" class="c ${c<0?'k':'t'+(c/12|0)}${ok.includes(i)?' ok':spot.includes(i)?' at':''}${i===S.last?' last':''}${i===fresh?' new':''}${prev.length&&prev[i]!==c?' mx':''}" aria-label="${c<0?'매듭':cn(c)+(a<0?', 빈칸':', '+esc(sname(a))+' 말')}">${c<0?use('knot','s'):`<b class="n">${RK[c%12]}</b>${use('s'+(c/12|0),'s')}`}${a>=0?use('b'+a,'b'):''}</button>`}).join('');
   prev=[...S.bd];
   if(foc!=null)$('board').children[foc]?.focus({preventScroll:true});
   $('thread').innerHTML=S.lines.map(l=>{const x=i=>i%10*10+5,y=i=>(i/10|0)*10+5,d=`x1="${x(l.a)}" y1="${y(l.a)}" x2="${x(l.b)}" y2="${y(l.b)}" stroke-linecap="round"`;return `<line ${d} stroke="#2a1520" stroke-width="2.4"/><line ${d} stroke="#ffd84d" stroke-width="1.4" stroke-dasharray="2.6 2.2"/>`}).join('');
   const my=NET?NET.me:0,won=S.win!==null&&S.win>=0;
   $('msg').textContent=NET&&!NET.on?`방 번호 ${NET.code} · 시작을 기다리는 중이에요 (${NET.ids.filter(Boolean).length}/${N()})`:S.win===-1?'판이 가득 찼어요. 무승부예요.':won?(S.mode[0]==='p'?sname(S.win)+' 승리!':side(my)===S.win?(team()?'우리 팀이 이겼어요!':'이겼어요! 멋지게 이으셨네요.'):sname(S.win)+' 승리!'):S.msg+(ai(me)?' '+name(me)+' 생각 중…':NET&&me!==my||S.mode[0]==='p'?' '+name(me)+' 차례예요.':' 내 차례예요.');
-  if(peek&&pick!==undefined)$('msg').textContent=cn(pick)+': '+(pick===48?'지금 빈칸 어디에나 놓을 수 있어요.':pick===49?(ok.length?'지금 뗄 수 있는 상대 단추예요.':'아직 뗄 수 있는 단추가 없어요.'):ok.length?'놓을 수 있는 위치예요.':'두 칸이 모두 찼어요.')+' 지금은 '+name(me)+' 차례예요.';
+  if(peek&&pick!==undefined)$('msg').textContent=cn(pick)+': '+(pick===48?'지금 빈칸 어디에나 놓을 수 있어요.':pick===49?(ok.length?'지금 뗄 수 있는 상대 말이에요.':'아직 뗄 수 있는 말이 없어요.'):ok.length?'놓을 수 있는 위치예요.':'두 칸이 모두 찼어요.')+' 지금은 '+name(me)+' 차례예요.';
   const hv=NET?S.hands[NET.me]:S.mode[0]==='a'?S.hands[0]:H;
   $('hand').style.gridTemplateColumns=`repeat(${Math.max(5,hv.length)},minmax(0,1fr))`;
   $('hand').innerHTML=S.win!==null?`<button class="btn go" data-a="again"${boss()?'':' disabled'}>${!boss()?(S.champ===null?'잠시 뒤 다음 판이 시작돼요':'방장을 기다리는 중이에요'):S.champ===null?'다음 판':'처음부터 다시'}</button>`:!S.open?`<button class="btn go" data-a="open">${esc(name(me))}: 손패 펼치기</button>`:hv.map((c,h)=>`<button data-h="${h}" class="card t${c>47?c-44:c/12|0}${h===sel&&(mine||peek)?' sel':''}${c<48&&!moves(c,0).length?' dead':''}" aria-pressed="${h===sel&&(mine||peek)}" aria-label="${cn(c)}">${c>47?'<b class="n">J</b>'+use('s'+(c-44))+`<small>${c===48?'놓기':'떼기'}</small>`:`<b class="n">${RK[c%12]}</b>${use('s'+(c/12|0))}`}</button>`).join('');
@@ -228,7 +228,7 @@ $('hand').onclick=e=>{const b=e.target.closest('button');if(!b)return;
   else if(b.dataset.a==='open'){S.open=true;render()}
   else if(peekNow()){const h=+b.dataset.h;sel=sel===h?-1:h;render()}
   else if(mineNow()){const h=+b.dataset.h;sel=sel===h?-1:h;
-    if(sel>=0){const c=S.hands[S.turn][h],n=moves(c,S.turn).length;S.msg=n?(c===48?'두 눈 잭: 아무 빈칸이나 고르세요.':c===49?'한 눈 잭: 떼어 낼 상대 단추를 고르세요.':cn(c)+': 놓을 칸을 고르세요.'):c===49?'아직 뗄 수 있는 단추가 없어요.':S.swapped?'이번 차례에는 이미 교환했어요.':'두 칸이 모두 찼어요. 카드 교환을 누르세요.'}
+    if(sel>=0){const c=S.hands[S.turn][h],n=moves(c,S.turn).length;S.msg=n?(c===48?'두 눈 잭: 아무 빈칸이나 고르세요.':c===49?'한 눈 잭: 떼어 낼 상대 말을 고르세요.':cn(c)+': 놓을 칸을 고르세요.'):c===49?'아직 뗄 수 있는 말이 없어요.':S.swapped?'이번 차례에는 이미 교환했어요.':'두 칸이 모두 찼어요. 카드 교환을 누르세요.'}
     render()}};
 $('swap').onclick=()=>{if($('swap').textContent==='넘기기'){S.msg=name(S.turn)+': 차례를 넘겼어요.';next()}else{const nm=name(S.turn);swap(sel);if(NET)S.msg=nm+': 카드 한 장을 교환했어요.';push();render()}};
 $('rgo').onclick=again;$('rsee').onclick=()=>{shut=key();render()};
@@ -380,7 +380,7 @@ const noweb=()=>LOCAL&&(err('아직 파일로 열려 있어서 친구가 들어�
 async function copyLink(t){const u=invite();try{await navigator.clipboard.writeText(u);err(t)}catch{err('이 링크를 길게 눌러 복사하세요: '+u)}}
 /* 폰의 공유 창을 연다. 카카오톡을 고르면 대화방 선택으로 넘어간다 */
 $('copy').onclick=async()=>{if(noweb())return;if(!navigator.share)return copyLink('링크를 복사했어요. 카카오톡 대화방에 붙여넣어 주세요.');
-  try{await navigator.share({title:'단추 다섯',text:'단추 다섯 같이 해요! 링크를 누르면 바로 참가할 수 있어요.',url:invite()});err('보냈으면 이 화면을 켜 두고 기다려 주세요.')}catch(e){if(e.name!=='AbortError')copyLink('링크를 복사했어요. 카카오톡 대화방에 붙여넣어 주세요.')}};
+  try{await navigator.share({title:'당당당',text:'당당당 같이 해요! 링크를 누르면 바로 참가할 수 있어요.',url:invite()});err('보냈으면 이 화면을 켜 두고 기다려 주세요.')}catch(e){if(e.name!=='AbortError')copyLink('링크를 복사했어요. 카카오톡 대화방에 붙여넣어 주세요.')}};
 $('cp').onclick=()=>noweb()||copyLink('링크를 복사했어요.');
 $('ka').hidden=!/KAKAOTALK/i.test(navigator.userAgent);$('kx').onclick=()=>{location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href)};
 $('seats').onclick=e=>{const o=e.target.closest('.kick');if(o&&NET?.host===DB.id){const p=+o.dataset.k,w=NET.ids[p],ref=NET.ref;
