@@ -36,11 +36,12 @@ dialog{border:0;border-radius:20px;padding:18px;width:min(430px,100% - 24px);max
 canvas{display:block;width:100%;aspect-ratio:1;background:#fff;border-radius:14px}#cv{touch-action:none;border:3px solid var(--dark);cursor:crosshair}
 .tools{display:flex;gap:5px;margin-top:7px}.tools button{flex:1;height:42px;border-radius:11px;border:3px solid transparent;display:grid;place-items:center;font-size:14px;font-weight:700}.tools [aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 2.500px #fff}.tools .t{background:var(--soft)}.tools .t[aria-pressed=true]{box-shadow:none}
 .pg{background:var(--paper);color:var(--dark);border-radius:18px;padding:12px;margin-bottom:12px;animation:up .35s ease-out}@keyframes up{from{transform:translateY(24px);opacity:0}}.pg header{margin-bottom:8px;gap:8px;font-weight:700}.pg header span{flex:1}.pg .av{width:32px;height:32px}.pg canvas{border:2px solid #e5dcc4}
-.ht{min-height:44px;min-width:64px;border-radius:12px;background:#ffe1dc;color:#b3200f;font-weight:700}.ht[aria-pressed=true]{background:var(--go);color:#fff}
-#bar{position:sticky;bottom:10px;display:grid;gap:6px}.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.res{display:flex;gap:8px;align-items:center}.res b{flex:1;overflow-wrap:anywhere}
+.ht{min-height:44px;min-width:64px;border-radius:12px;background:#ffe1dc;color:#b3200f;font-weight:700}.ht{min-width:56px;padding:0 9px;display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:none}.ht svg{width:21px;height:21px;flex:none}.ht:disabled{opacity:.6;cursor:default}.ht[aria-pressed=true]{background:var(--go);color:#fff}.ht.pp{background:#f0dfc9;color:#6b4020}.ht.pp[aria-pressed=true]{background:#7a4a25;color:#fff}
+#bar{position:sticky;bottom:10px;display:grid;gap:6px}#best{display:grid;grid-template-columns:1fr 1fr;gap:9px}.king{display:grid;justify-items:center;align-content:start;gap:6px;padding:12px 8px;border-radius:16px;background:#ffe1dc;color:#b3200f;text-align:center}.king.pp{background:#f0dfc9;color:#6b4020}.king b{font:26px/1.1 Jua,system-ui,sans-serif}.king span{display:grid;justify-items:center;color:var(--dark);font-weight:700;overflow-wrap:anywhere}.king .av{width:58px;height:58px}.king em{display:inline-flex;gap:5px;align-items:center;font-style:normal;font-weight:700}.king em svg{width:20px;height:20px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.res{display:flex;gap:8px;align-items:center}.res b{flex:1;overflow-wrap:anywhere}
 </style>
 <div id="app"></div>
-<dialog id="dhelp"><h2>규칙</h2><ul><li>3~8명이 각자 자기 기기로 해요. 4명 이상이면 더 재미있어요.</li><li>각자 제시어를 하나 고르면 스케치북이 한 권씩 생겨요.</li><li>제시어를 그림으로 그리고, 옆 사람에게 넘겨요.</li><li>받은 사람은 그림만 보고 무엇인지 적어요. 다음 사람은 그 글만 보고 다시 그려요.</li><li>스케치북이 다 돌면 처음부터 한 장씩 함께 넘겨 봐요. 마음에 드는 그림에는 하트를 눌러요.</li><li>그림에 글자나 숫자는 쓰지 않기로 해요.</li><li>시간이 끝나면 그때까지 한 것이 자동으로 넘어가요.</li><li>중간에 들어온 사람은 구경하다가 다음 판부터 해요.</li></ul><form method="dialog"><button class="btn go wide">알겠어요</button></form></dialog>
+<dialog id="dhelp"><h2>규칙</h2><ul><li>3~8명이 각자 자기 기기로 해요. 4명 이상이면 더 재미있어요.</li><li>각자 제시어를 하나 고르면 스케치북이 한 권씩 생겨요.</li><li>제시어를 그림으로 그리고, 옆 사람에게 넘겨요.</li><li>받은 사람은 그림만 보고 무엇인지 적어요. 다음 사람은 그 글만 보고 다시 그려요.</li><li>스케치북이 다 돌면 처음부터 한 장씩 함께 넘겨 봐요. 그림과 대답마다 하트나 똥을 하나씩 줄 수 있어요. 자기 것에는 못 줘요.</li><li>마지막에 하트를 가장 많이 받은 하트왕과 똥을 가장 많이 받은 똥왕이 나와요.</li><li>맞히는 시간은 10초예요. 다 못 적으면 적은 데까지 넘어가요.</li><li>그림에 글자나 숫자는 쓰지 않기로 해요.</li><li>시간이 끝나면 그때까지 한 것이 자동으로 넘어가요.</li><li>중간에 들어온 사람은 구경하다가 다음 판부터 해요.</li></ul><form method="dialog"><button class="btn go wide">알겠어요</button></form></dialog>
 <dialog id="did"><h2>내 아이디</h2><p>다른 사람에게 보일 이름이에요. 이 기기에 저장돼요.</p><input class="txt" id="nick" maxlength="8" autocomplete="off" aria-label="아이디" placeholder="8자까지" style="margin-top:10px"><div id="avs"></div><p class="err" id="iderr" role="alert"></p><button class="btn go wide" id="idsave">저장</button></dialog>
 </main>
 <script src="../common.js?v=1"></script>
@@ -54,12 +55,12 @@ const shuf=a=>{for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=
 /* ── 방장: 진행을 맡고, 스케치북은 방장만 전부 갖는다 ── */
 let R=null,H=null,V=null,end=0,sent='',task=null,cur='',cache={},seen={};
 const kind=s=>s%2?'d':'g',off=(n,s)=>n%2?s:s-1,here=id=>H.players.some(p=>p.id===id)&&(id===ME||Date.now()-(seen[id]??=Date.now())<25000);
-const view=()=>({q:H.q,g:H.g,code:H.code,host:H.host,phase:H.phase,step:H.step,E:H.E,secs:H.secs,draw:H.draw,left:H.due?Math.max(0,H.due-Date.now()):0,seats:H.seats,got:H.got,show:H.show,hearts:H.hearts,players:H.players.map(p=>({...p,on:here(p.id)}))});
+const view=()=>({q:H.q,g:H.g,code:H.code,host:H.host,phase:H.phase,step:H.step,E:H.E,secs:H.secs,draw:H.draw,left:H.due?Math.max(0,H.due-Date.now()):0,seats:H.seats,got:H.got,show:H.show,hearts:H.hearts,poops:H.poops||{},players:H.players.map(p=>({...p,on:here(p.id)}))});
 function push(){H.q=Math.max(H.q+1,Date.now());store(HK,JSON.stringify(H));const v=view();R.hub.pub(R.code+'/all',{v});take(v)}
 function go(phase,secs){H.phase=phase;H.secs=secs*WAY;H.due=secs?Date.now()+H.secs*1000:0;H.got=[];push()}
 function start(){const s=shuf(H.players.filter(p=>here(p.id)).map(p=>p.id));if(s.length<MIN)return;const n=s.length,w=shuf([...WORDS]);
-  Object.assign(H,{g:uid(),seats:s,books:s.map(()=>({word:'',pages:[]})),pick:s.map((_,i)=>w.slice(i*3,i*3+3)),hearts:{},show:null,step:0,E:n%2?n-1:n});go('word',25)}
-const stepSecs=()=>kind(H.step)==='d'?H.draw:45;
+  Object.assign(H,{g:uid(),seats:s,books:s.map(()=>({word:'',pages:[]})),pick:s.map((_,i)=>w.slice(i*3,i*3+3)),hearts:{},poops:{},show:null,step:0,E:n%2?n-1:n});go('word',25)}
+const stepSecs=()=>kind(H.step)==='d'?H.draw:10;
 function flow(){if(!H||H.phase!=='word'&&H.phase!=='play')return;const all=H.seats.every(id=>H.got.includes(id)||!here(id));if(!all&&Date.now()<H.due+4000)return;
   if(H.phase==='word'){H.books.forEach((b,i)=>b.word||=H.pick[i][0]);H.step=1;go('play',stepSecs());return}
   const n=H.seats.length;H.books.forEach((b,i)=>b.pages[H.step-1]??={by:H.seats[(i+off(n,H.step))%n],k:kind(H.step),v:''});
@@ -81,7 +82,9 @@ function op(m){const id=String(m.id||''),p=H.players.find(x=>x.id===id);if(id)se
     H.got.push(id);push();setTimeout(flow);return 1}
   if(m.t==='page'){const b=m.b|0,i=m.at|0,w=H.show;if(!H.books?.[b]||!(H.phase==='end'||H.phase==='show'&&(b<w.b||b===w.b&&i<=w.i)))return null;
     return i?H.books[b].pages[i-1]:{by:H.seats[b],k:'w',v:H.books[b].word}}
-  if(m.t==='heart'){const k=(m.b|0)+'-'+(m.at|0),a=H.hearts[k]||=[];const j=a.indexOf(id);j<0?a.push(id):a.splice(j,1);push();return 1}}
+  /* 한 장에 하트나 똥 중 하나만. 자기 것에는 못 누른다 */
+  if(m.t==='heart'){const b=m.b|0,i=m.at|0,g=H.books?.[b]?.pages[i-1],w=H.show;if(!g||g.by===id||!(H.phase==='end'||H.phase==='show'&&(b<w.b||b===w.b&&i<=w.i)))return 0;
+    const k=b+'-'+i;H.poops||={};const me=m.p?H.poops:H.hearts,no=m.p?H.hearts:H.poops,had=me[k]?.includes(id);for(const o of[me,no])if(o[k])o[k]=o[k].filter(x=>x!==id);if(!had)(me[k]||=[]).push(id);push();return 1}}
 /* ── 연결 ── */
 function link(code,host){const me=uid(),pend=new Map,done=new Map;let n=0;
   const r={code,host,ask:(m,ms=9000)=>new Promise((ok,no)=>{const k=++n,go=()=>r.hub.pub(code+'/h',{...m,id:ME,from:me,n:k}),re=setInterval(go,1800),t=setTimeout(()=>{clearInterval(re);pend.delete(k);no({code:'none'})},ms);pend.set(k,x=>{clearInterval(re);clearTimeout(t);ok(x)});go()}),
@@ -159,10 +162,11 @@ function waitList(){const seat=V.seats.includes(ME),l=V.seats.filter(id=>!V.got.
   $('wl').innerHTML=l.map(id=>`<div class="pl">${face(id)}<span>${esc(who(id).name)}</span></div>`).join('')}
 const page=async(b,i)=>{const k=V.g+b+'-'+i;return cache[k]??=await R.call({t:'page',b,at:i})};
 function pageEl(p,b,i,live){const d=document.createElement('article');d.className='pg';const nm=esc(who(p.by).name);
-  d.innerHTML=`<header>${face(p.by)}<span>${p.k==='w'?nm+'의 제시어':p.k==='d'?nm+'의 그림':nm+'의 대답'}</span>${p.k==='d'?`<button class="ht" data-h="${b}-${i}" aria-label="하트"></button>`:''}</header>${p.k==='d'?`<canvas role="img" aria-label="${nm}의 그림"></canvas>`:`<p class="big">${p.v?esc(p.v):'(시간이 다 됐어요)'}</p>`}`;
+  d.innerHTML=`<header>${face(p.by)}<span>${p.k==='w'?nm+'의 제시어':p.k==='d'?nm+'의 그림':nm+'의 대답'}</span>${p.k==='w'?'':[0,1].map(z=>`<button class="ht${z?' pp':''}" data-h="${b}-${i}" data-z="${z}"${p.by===ME?' disabled':''}></button>`).join('')}</header>${p.k==='d'?`<canvas role="img" aria-label="${nm}의 그림"></canvas>`:`<p class="big">${p.v?esc(p.v):'(시간이 다 됐어요)'}</p>`}`;
   if(p.k==='d')requestAnimationFrame(()=>{const c=d.querySelector('canvas');live?replay(c,dec(p.v)):paint(c,dec(p.v))});return d}
-const hearts=()=>document.querySelectorAll('[data-h]').forEach(b=>{const a=V.hearts[b.dataset.h]||[];b.textContent='♥ '+a.length;b.setAttribute('aria-pressed',a.includes(ME))});
-$('app').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(b&&R){const[x,i]=b.dataset.h.split('-');R.call({t:'heart',b:+x,at:+i}).catch(()=>{})}});
+const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.500 2 12 2 8a5.300 5.300 0 0 1 10-2.500A5.300 5.300 0 0 1 22 8c0 4-3 7.500-10 13Z" fill="currentColor"/></svg>',POOP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.500 1.500c.8 2.200 3.900 2.700 3.900 5.300 0 .8-.3 1.400-.7 1.900 2.200.4 3.500 1.700 3.500 3.500 0 .9-.3 1.600-.8 2.200 2.100.4 3.600 1.800 3.600 3.900 0 2.700-2.400 4.200-5.300 4.200H7.300C4.400 22.500 2 21 2 18.300c0-2.100 1.500-3.500 3.600-3.900-.5-.6-.8-1.300-.8-2.200 0-2 1.600-3.400 3.900-3.600C8.300 5.300 12.700 5.200 12.500 1.500Z" fill="#8a5429" stroke="#fff" stroke-width=".8"/><g fill="#fff"><circle cx="9" cy="14.500" r="1.900"/><circle cx="15" cy="14.500" r="1.900"/></g><g fill="#221c36"><circle cx="9.300" cy="14.700" r=".9"/><circle cx="14.700" cy="14.700" r=".9"/></g><path d="M9 18.300q3 2.200 6 0" fill="none" stroke="#fff" stroke-width="1.300" stroke-linecap="round"/></svg>';
+const hearts=()=>document.querySelectorAll('[data-h]').forEach(b=>{const z=+b.dataset.z,a=(z?V.poops:V.hearts)[b.dataset.h]||[],h=(z?POOP:HEART)+a.length;if(b.dataset.n!==''+a.length){b.dataset.n=a.length;b.innerHTML=h}b.setAttribute('aria-label',(z?'똥 ':'하트 ')+a.length+'개');b.setAttribute('aria-pressed',a.includes(ME))});
+$('app').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(b&&R){const[x,i]=b.dataset.h.split('-');R.call({t:'heart',b:+x,at:+i,p:+b.dataset.z}).catch(()=>{})}});
 let shown='',filling=false;
 function showing(){shown='';$('app').innerHTML=`<h2 id="sh" style="margin:4px 0 10px"></h2><div id="pgs"></div><div id="bar">${boss()?'<button class="btn go wide" id="nx" style="min-height:56px;font-size:18px"></button>':'<p class="card" style="text-align:center;padding:10px">방장이 한 장씩 넘겨요</p>'}</div>`;if(boss())$('nx').onclick=turn}
 async function flip(){const{b,i}=V.show;$('sh').textContent=`${who(V.seats[b]).name}의 스케치북 (${b+1}/${V.seats.length})`;if(boss())$('nx').textContent=i<V.E?'다음 장':b<V.seats.length-1?'다음 스케치북':'결과 보기';hearts();
@@ -170,12 +174,13 @@ async function flip(){const{b,i}=V.show;$('sh').textContent=`${who(V.seats[b]).n
       const el=pageEl(p,s.b,at+1,at+1===s.i);$('pgs').append(el);shown=k+':'+(at+1);hearts();el.scrollIntoView({behavior:'smooth',block:'center'})}}catch{setTimeout(()=>V?.phase==='show'&&flip(),1200)}filling=false}
 const norm=t=>String(t).replace(/[\s.,!?~]/g,'').toLowerCase();
 let tab=-1;
-function ending(){tab=-1;$('app').innerHTML=`<div class="card"><h2>다 돌았어요!</h2><div id="rs"></div><p id="best"></p>${boss()?'<button class="btn go wide" id="ag">한 판 더</button><button class="btn wide" id="lb">대기실로</button>':'<p>방장이 다음 판을 시작할 수 있어요.</p>'}<button class="btn wide" id="lv">방 나가기</button></div><h2 style="margin:18px 0 8px">다시 보기</h2><div class="tabs" id="tb"></div><div id="pgs"></div>`;
+function ending(){tab=-1;$('app').innerHTML=`<div class="card"><h2>다 돌았어요!</h2><div id="rs"></div><div id="best"></div>${boss()?'<button class="btn go wide" id="ag">한 판 더</button><button class="btn wide" id="lb">대기실로</button>':'<p>방장이 다음 판을 시작할 수 있어요.</p>'}<button class="btn wide" id="lv">방 나가기</button></div><h2 style="margin:18px 0 8px">다시 보기</h2><div class="tabs" id="tb"></div><div id="pgs"></div>`;
   if(boss()){$('ag').onclick=()=>{if(H.players.filter(p=>here(p.id)).length<MIN)go('lobby',0);else start()};$('lb').onclick=()=>{H.seats=[];go('lobby',0)}}$('lv').onclick=()=>out('');
   $('tb').innerHTML=V.seats.map((id,b)=>`<button class="btn" data-b="${b}">${esc(who(id).name)}</button>`).join('');
   $('tb').onclick=async e=>{const x=e.target.closest('[data-b]');if(!x)return;const b=tab=+x.dataset.b;$('pgs').innerHTML='';for(let i=0;i<=V.E;i++){const p=await page(b,i).catch(()=>null);if(tab!==b||!p||V?.phase!=='end')return;$('pgs').append(pageEl(p,b,i));hearts()}};
   (async()=>{const g=V.g,o=[];let n=0;for(let b=0;b<V.seats.length;b++){const w=await page(b,0).catch(()=>null),z=await page(b,V?.E).catch(()=>null);if(V?.phase!=='end'||V.g!==g)return;if(!w||!z)continue;const ok=norm(w.v)===norm(z.v);n+=ok;o.push(`<div class="res"><b>${esc(w.v)}</b><span>→</span><b>${esc(z.v||'?')}</b><span style="color:${ok?'#0f7a43':'#b3200f'};font-weight:700">${ok?'통과':'변신'}</span></div>`)}$('rs').innerHTML=o.join('')+`<p style="margin-top:8px"><b>${V.seats.length}권 중 ${n}권이 끝까지 그대로 전해졌어요.</b></p>`})()}
-function endList(){hearts();const m={};for(const[k,a]of Object.entries(V.hearts)){const[b,i]=k.split('-').map(Number),n=V.seats.length,id=V.seats[(b+off(n,i))%n];m[id]=(m[id]||0)+a.length}const t=Math.max(0,...Object.values(m));$('best').innerHTML=t?`하트를 가장 많이 받은 사람: <b>${Object.keys(m).filter(k=>m[k]===t).map(k=>esc(who(k).name)).join(', ')}</b> (♥ ${t})`:''}
+const top1=o=>{const m={},n=V.seats.length;for(const[k,a]of Object.entries(o||{})){const[b,i]=k.split('-').map(Number),id=V.seats[(b+off(n,i))%n];m[id]=(m[id]||0)+a.length}const t=Math.max(0,...Object.values(m));return{t,ids:Object.keys(m).filter(k=>m[k]===t)}};
+function endList(){hearts();$('best').innerHTML=[[V.hearts,'하트왕',HEART,''],[V.poops,'똥왕',POOP,' pp']].map(([o,t,ic,c])=>{const w=top1(o);return`<div class="king${c}"><b>${t}</b>${w.t?w.ids.map(id=>`<span>${face(id)}${esc(who(id).name)}</span>`).join('')+`<em>${ic}${w.t}</em>`:'<small>아무도 못 받았어요</small>'}</div>`}).join('')}
 function clock(){const on=V&&end&&(V.phase==='word'||V.phase==='play');$('clk').hidden=!on;if(!on)return;const l=Math.max(0,end-Date.now());$('clk').firstChild.style.setProperty('--w',l/(V.secs*10)+'%');$('clk').lastChild.textContent=Math.ceil(l/1000)+'초';if(!l&&auto&&cur===mineKey()&&task){const f=auto;auto=null;f()}}
 setInterval(()=>{clock();if(boss()){flow();const o=H?.players.map(p=>here(p.id)).join();if(H&&o!==boss.o){boss.o=o;push()}}},400);
 /* ── 상호작용 ── */
