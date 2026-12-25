@@ -46,7 +46,7 @@ header{display:flex;align-items:center;gap:8px;margin-bottom:8px}h1{font-size:28
 .t0,.t2{background:#fff;color:#1b1a22}.t1,.t3{background:#fff;color:#c4142f}.k{background:#e6cfe6;color:#6e2a70}
 .k svg.s{width:70%;height:70%}
 .c svg.b{position:absolute;inset:4%;width:92%;height:92%}
-.dim .c{opacity:.42}.dim .c.at{opacity:.85;box-shadow:0 0 0 2px #8a6f7b;z-index:1}.dim .c.ok{opacity:1;box-shadow:0 0 0 2.500px #2a1520;z-index:1}
+.dim .c{opacity:.42}.c.can{background:#ffe98a;box-shadow:inset 0 0 0 2px #d99a00}.dim .c.at{opacity:.85;box-shadow:0 0 0 2px #8a6f7b;z-index:1}.dim .c.ok{opacity:1;box-shadow:0 0 0 2.500px #2a1520;z-index:1}
 .c.last{box-shadow:0 0 0 2.500px #d6006c;z-index:1}
 .mx>*{animation:flip .45s ease-out}@keyframes flip{from{transform:scaleX(0) translateY(-4px);opacity:0}}
 .new svg.b{animation:pop .35s ease-out}@keyframes pop{from{transform:scale(1.900);opacity:0}}
@@ -106,7 +106,7 @@ ul{margin:0;padding-left:19px}li{margin-bottom:7px}
 <button class="btn go" id="idsave" style="margin-top:4px">이 아이디로 하기</button><button class="btn" id="idlater" style="width:100%;margin-top:8px">나중에</button></dialog>
 <dialog id="dhelp"><h2>규칙</h2><ul>
 <li>카드를 고르고, 같은 카드의 빈칸에 말을 놓아요. 같은 칸은 판에 두 개씩 있어요.</li>
-<li>손패는 2명이면 7장, 3~5명이면 6장, 6명이면 5장이에요. 한 장 내면 한 장이 자동으로 채워져요.</li><li>가로, 세로, 대각선으로 말 5개를 이으면 한 줄이에요. 두 편이면 2줄, 세 편 이상이면 1줄을 먼저 완성하면 이겨요.</li><li>3판 2선승이에요. 먼저 2판을 이기면 최종 승리예요. 세 편 이상이면 2판을 이긴 편이 나올 때까지 해요.</li><li>내 차례가 아닐 때도 내 카드를 누르면 판에서 위치를 볼 수 있어요.</li><li>한 차례는 30초예요. 시간이 지나면 차례가 넘어가요.</li><li>팀전에서는 같은 편이 같은 말을 쓰고, 편끼리 번갈아 둬요.</li>
+<li>손패는 2명이면 7장, 3~5명이면 6장, 6명이면 5장이에요. 한 장 내면 한 장이 자동으로 채워져요.</li><li>가로, 세로, 대각선으로 말 5개를 이으면 한 줄이에요. 두 편이면 2줄, 세 편 이상이면 1줄을 먼저 완성하면 이겨요.</li><li>3판 2선승이에요. 먼저 2판을 이기면 최종 승리예요. 세 편 이상이면 2판을 이긴 편이 나올 때까지 해요.</li><li>손에 든 카드로 놓을 수 있는 칸은 모두 노랗게 보여요. 잭은 놓을 곳이 많아서 카드를 눌렀을 때만 표시돼요.</li><li>내 차례가 아닐 때도 내 카드를 누르면 판에서 위치를 볼 수 있어요.</li><li>한 차례는 1:1이면 1분, 3명 이상이면 30초예요. 시간이 지나면 차례가 넘어가요.</li><li>팀전에서는 같은 편이 같은 말을 쓰고, 편끼리 번갈아 둬요.</li>
 <li><b>눈이 두 개인 잭(J)</b>: 아무 빈칸에나 말을 놓아요.</li><li><b>눈이 한 개인 잭(J)</b>: 상대 말 하나를 떼요. 완성된 줄의 말은 못 떼요.</li>
 <li>네 귀퉁이 매듭은 모두의 말로 쳐요.</li><li>새 줄은 이미 완성한 줄과 말을 1개까지만 함께 쓸 수 있어요.</li>
 <li>두 칸이 모두 찬 카드는 한 차례에 한 번 새 카드로 바꿀 수 있어요.</li><li>처음 오면 아이디를 만들어요. 이 기기에 저장돼서 다음부터는 자동으로 쓰여요.</li><li>방장은 같이 하기 창에서 다른 사람을 강퇴할 수 있어요. 강퇴된 사람은 그 방에 다시 못 들어오고, 게임 중이면 컴퓨터가 이어서 둬요.</li><li>팀전은 시작하기 전에 원하는 팀을 고를 수 있어요. 자리가 꽉 찼으면 방장이 팀 이동으로 바꿔 줘요.</li><li>같이 하기: 방을 만들고 링크를 보내면 각자 기기에서 들어올 수 있어요. 시작한 뒤에 온 사람은 컴퓨터 자리를 이어받아요. 방장이 시작을 누르면 빈자리는 컴퓨터가 채워요.</li><li>판의 배치는 새 게임마다 달라요. 원하면 게임 중에 빈칸 카드가 섞이게 할 수도 있어요.</li></ul>
@@ -135,7 +135,7 @@ function draw(p){if(!S.deck.length){S.deck=shuf(S.disc);S.disc=[]}if(S.deck.leng
 function fresh0(mode,lv,mix=0){
   const all=[...Array(48).keys()],b=shuf([...all,...all]),bd=[];let k=0;
   for(let i=0;i<100;i++)bd.push(CORN.includes(i)?-1:b[k++]);
-  S={mode,lv,mix,n:0,round:1,first:0,champ:null,set:Array(+mode[2]).fill(0),bd,at:Array(100).fill(-1),lock:Array(100).fill(0),lines:[],hands:[],deck:shuf([...all,...all,48,48,48,48,49,49,49,49]),disc:[],turn:0,win:null,last:-1,swapped:0,open:mode[0]!=='p',msg:'카드를 고르면 놓을 수 있는 칸이 보여요.'};
+  S={mode,lv,mix,n:0,round:1,first:0,champ:null,set:Array(+mode[2]).fill(0),bd,at:Array(100).fill(-1),lock:Array(100).fill(0),lines:[],hands:[],deck:shuf([...all,...all,48,48,48,48,49,49,49,49]),disc:[],turn:0,win:null,last:-1,swapped:0,open:mode[0]!=='p',msg:'노란 칸이 지금 놓을 수 있는 자리예요.'};
   for(let p=0;p<N();p++){S.hands.push([]);for(let j=0;j<HS[N()];j++)draw(p)}
   hist=[];sel=-1;
 }
@@ -173,13 +173,13 @@ function again(){if(S.win===null||!boss())return;clearTimeout(timer);const o=S;f
   if(o.champ===null){S.set=o.set;S.round=o.round+1;S.first=(o.first+1)%N()}else if(NET)S.first=Math.random()*N()|0;
   S.turn=S.first;S.msg=S.round+'번째 판을 시작해요.';push();render();run()}
 /* 차례 시계: 각 기기가 차례를 받은 때부터 잰다. 접속이 끊긴 사람은 방장이 조금 뒤 대신 넘긴다 */
-const LIMIT=window.TURN_MS||30000;let ck='',end=0,seen=0,bk='',bt=0,shut='';
+const limit=()=>window.TURN_MS||(N()===2?60000:30000);let ck='',end=0,seen=0,bk='',bt=0,shut='';
 const key=()=>[S.round,S.n,S.turn,S.open,S.win,S.champ,NET?NET.code+NET.on:''].join();
 function tick(){
   const now=Date.now(),gap=now-seen,k=key(),c=$('clock');seen=now;
   if(S.win!==null||!S.open||NET&&!NET.on||ai(S.turn)){ck='';c.className='off';return}
-  if(k!==ck){ck=k;end=now+LIMIT}else if(!NET&&(document.hidden||gap>3000||document.querySelector('dialog[open]')))end+=gap;
-  const left=Math.max(0,end-now),sec=Math.ceil(left/1000);c.className=sec<=10?'hot':'';c.firstChild.style.setProperty('--w',left/LIMIT*100+'%');c.lastChild.textContent=sec+'초';
+  if(k!==ck){ck=k;end=now+limit()}else if(!NET&&(document.hidden||gap>3000||document.querySelector('dialog[open]')))end+=gap;
+  const left=Math.max(0,end-now),sec=Math.ceil(left/1000);c.className=sec<=10?'hot':'';c.firstChild.style.setProperty('--w',left/limit()*100+'%');c.lastChild.textContent=sec+'초';
   if(left<=0&&(!NET||NET.me===S.turn||boss()&&now>end+3500)){if(S.mode[0]==='a')hist.push(JSON.stringify(S));S.msg=name(S.turn)+': 시간이 지나 차례가 넘어갔어요.';next()}}
 function notice(){const k=key();if(k===bk)return;bk=k;const b=$('ban');clearTimeout(bt);b.className='';
   if(S.win!==null||!mineNow())return;b.textContent=S.mode[0]==='p'?name(S.turn)+' 차례!':'내 차례!';b.className='on';bt=setTimeout(()=>b.className='',1500)}
@@ -195,13 +195,13 @@ function run(){clearTimeout(timer);if(S.win!==null&&S.champ===null&&NET?.on&&bos
   const m=best(p,S.lv?.1:.85);if(m)play(m.h,m.i);else{S.msg=name(p)+': 낼 카드가 없어 넘겼어요.';next()}},N()>3?650:900)}
 const use=(id,k)=>`<svg class="${k||''}" aria-hidden="true"><use href="#${id}"/></svg>`;
 function render(){
-  const me=S.turn,H=S.hands[me],mine=mineNow(),who=viewer(),peek=peekNow(),pick=(mine||peek)&&sel>=0?S.hands[who][sel]:undefined,ok=pick===undefined?[]:moves(pick,who),spot=pick<48?S.bd.map((c,i)=>i).filter(i=>S.bd[i]===pick):[];
+  const me=S.turn,H=S.hands[me],mine=mineNow(),who=viewer(),peek=peekNow(),pick=(mine||peek)&&sel>=0?S.hands[who][sel]:undefined,ok=pick===undefined?[]:moves(pick,who),can=(mine||peek)&&pick===undefined?new Set(S.hands[who].filter(c=>c<48)):new Set,spot=pick<48?S.bd.map((c,i)=>i).filter(i=>S.bd[i]===pick):[];
   const foc=document.activeElement?.dataset?.i;
   const sc=$('score');sc.className=(team()?'t':'')+(T()>2?' m':'');sc.style.gridTemplateColumns=`repeat(${T()===4?2:Math.min(T(),3)},minmax(0,1fr))`;
   sc.innerHTML=Array.from({length:T()},(_,q)=>`<div class="${S.win===null&&q===side(me)||S.win===q?'on':''}">${use('b'+q)}<span>${S.hands.map((_,p)=>p).filter(p=>side(p)===q).map(p=>{const t=esc(name(p))+(NET&&NET.me===p?' (나)':'');return team()&&p===me&&S.win===null?`<u>${t}</u>`:t}).join(', ')}</span><b class="n">${wins(q)}/${goal()}${T()>2?'':'줄'}<small aria-label="${S.set[q]}판 승리">${'●'.repeat(S.set[q])+'○'.repeat(Math.max(0,2-S.set[q]))}</small></b></div>`).join('');
   $('mix').textContent=S.win!==null||!S.mix?'':S.mix===2?'차례마다 빈칸 카드가 섞여요':`빈칸 카드 섞기까지 ${N()-S.n%N()}차례`;
   $('board').className=ok.length||spot.length?'dim':'';
-  $('board').innerHTML=S.bd.map((c,i)=>{const a=S.at[i];return `<button data-i="${i}" class="c ${c<0?'k':'t'+(c/12|0)}${ok.includes(i)?' ok':spot.includes(i)?' at':''}${i===S.last?' last':''}${i===fresh?' new':''}${prev.length&&prev[i]!==c?' mx':''}" aria-label="${c<0?'매듭':cn(c)+(a<0?', 빈칸':', '+esc(sname(a))+' 말')}">${c<0?use('knot','s'):`<b class="n">${RK[c%12]}</b>${use('s'+(c/12|0),'s')}`}${a>=0?use('b'+a,'b'):''}</button>`}).join('');
+  $('board').innerHTML=S.bd.map((c,i)=>{const a=S.at[i];return `<button data-i="${i}" class="c ${c<0?'k':'t'+(c/12|0)}${ok.includes(i)?' ok':spot.includes(i)?' at':c>=0&&a<0&&can.has(c)?' can':''}${i===S.last?' last':''}${i===fresh?' new':''}${prev.length&&prev[i]!==c?' mx':''}" aria-label="${c<0?'매듭':cn(c)+(a<0?', 빈칸':', '+esc(sname(a))+' 말')}">${c<0?use('knot','s'):`<b class="n">${RK[c%12]}</b>${use('s'+(c/12|0),'s')}`}${a>=0?use('b'+a,'b'):''}</button>`}).join('');
   prev=[...S.bd];
   if(foc!=null)$('board').children[foc]?.focus({preventScroll:true});
   $('thread').innerHTML=S.lines.map(l=>{const x=i=>i%10*10+5,y=i=>(i/10|0)*10+5,d=`x1="${x(l.a)}" y1="${y(l.a)}" x2="${x(l.b)}" y2="${y(l.b)}" stroke-linecap="round"`;return `<line ${d} stroke="#2a1520" stroke-width="2.4"/><line ${d} stroke="#ffd84d" stroke-width="1.4" stroke-dasharray="2.6 2.2"/>`}).join('');
