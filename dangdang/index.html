@@ -29,12 +29,12 @@ h1,h2,b.n{font-family:Jua,system-ui,sans-serif;font-weight:400}
 <symbol id="s4" viewBox="0 0 24 24"><path d="M1.2000000000000002 12q5-6 10 0-5 6-10 0Z" fill="#fff" stroke="currentColor" stroke-width="1.800"/><circle cx="6.2" cy="12" r="1.900" fill="currentColor"/><path d="M12.8 12q5-6 10 0-5 6-10 0Z" fill="#fff" stroke="currentColor" stroke-width="1.800"/><circle cx="17.8" cy="12" r="1.900" fill="currentColor"/></symbol>
 <symbol id="s5" viewBox="0 0 24 24"><path d="M7 12q5-6 10 0-5 6-10 0Z" fill="#fff" stroke="currentColor" stroke-width="1.800"/><circle cx="12" cy="12" r="1.900" fill="currentColor"/></symbol>
 <symbol id="knot" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.400"><path d="M12 3 21 12 12 21 3 12Z"/><path d="M7.500 7.500h9v9h-9Z"/></g></symbol>
-<symbol id="b0" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.2" fill="#2f49c4"/></symbol>
-<symbol id="b1" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.2" fill="#dc2b3f"/></symbol>
-<symbol id="b2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.2" fill="#8e44c9"/></symbol>
-<symbol id="b3" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.2" fill="#17925c"/></symbol>
-<symbol id="b4" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.2" fill="#f58a1f"/></symbol>
-<symbol id="b5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.2" fill="#1b1820"/></symbol>
+<symbol id="b0" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#2f49c4" fill-opacity=".42" stroke="#2f49c4" stroke-width="2.6"/></symbol>
+<symbol id="b1" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#dc2b3f" fill-opacity=".42" stroke="#dc2b3f" stroke-width="2.6"/></symbol>
+<symbol id="b2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#8e44c9" fill-opacity=".42" stroke="#8e44c9" stroke-width="2.6"/></symbol>
+<symbol id="b3" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#17925c" fill-opacity=".42" stroke="#17925c" stroke-width="2.6"/></symbol>
+<symbol id="b4" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#f58a1f" fill-opacity=".42" stroke="#f58a1f" stroke-width="2.6"/></symbol>
+<symbol id="b5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#1b1820" fill-opacity=".42" stroke="#1b1820" stroke-width="2.6"/></symbol>
 </defs></svg>
 <main>
 <style>
@@ -219,7 +219,7 @@ let AV=avi(localGet('button-five-av')??Math.random()*8);
 function localGet(k){try{return localStorage.getItem(k)}catch{return null}}
 const avOf=p=>NET?(NET.ids[p]==='bot'||!NET.ids[p]?p+3:NET.ids[p]===DB.id?AV:NET.avs?.[NET.ids[p]]??p):S.mode[0]==='a'?(p?AV+p:AV):p;
 const face=p=>pic(avOf(p),HEX[side(p)]);
-const SAY=['굳','잘했어요~','기뻐요!','화나요','빡쳐요','빨리해라','깟뜨','ㅋ','뭐하냐?'],last={};
+const SAY=['굳','잘했어요~','기뻐요!','?','빡쳐요','빨리해라','깟뜨','ㅋ','뭐하냐?'],last={};
 /* 말풍선: 내 말은 왼쪽 아래 내 아바타에서, 남의 말은 위쪽 점수 칸의 아바타에서 나온다 */
 function bubble(p,k){
   const mine=p===viewer(),a=(mine?$('me'):$('score').querySelector(`[data-p="${p}"]`))?.querySelector('.av');if(!a||!SAY[k])return;
