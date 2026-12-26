@@ -13,7 +13,7 @@ const AVN=['고양이','곰','토끼','개구리','병아리','여우','로봇',
 '<path d="M20 11V6" stroke="#5d7285" stroke-width="2"/><circle cx="20" cy="5.500" r="2" fill="#e8475f"/><rect x="9.500" y="11" width="21" height="19" rx="5" fill="#93aabd"/><rect x="13" y="16" width="5" height="5" rx="1" fill="#16324a"/><rect x="22" y="16" width="5" height="5" rx="1" fill="#16324a"/><path d="M14 26h12" stroke="#16324a" stroke-width="2" stroke-dasharray="2 1.500"/>',
 '<path d="M10 31V19a10 10 0 0 1 20 0v12l-3.300-3-3.400 3-3.300-3-3.300 3-3.400-3Z" fill="#fff" stroke="#9a8fc4" stroke-width="1.400"/>'+EYE+'<ellipse cx="20" cy="25" rx="2" ry="2.600" fill="#2a1520"/>'];
 const avi=n=>Math.abs(n|0)%AVD.length,pic=(n,c)=>`<svg class="av" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#fdf1dc"/>${AVD[avi(n)]}<circle cx="20" cy="20" r="18" fill="none" stroke="${c}" stroke-width="4"/></svg>`;
-const SAY=['굳','잘했어요~','기뻐요!','화나요','빡쳐요','빨리해라','깟뜨','ㅋ','뭐해?'];
+const SAY=['굳','잘했어요~','기뻐요!','화나요','빡쳐요','빨리해라','깟뜨','ㅋ','뭐하냐?'];
 /* 공개 MQTT 중계 서버. 같은 메시지를 모든 서버로 보내고 번호로 중복을 거른다. 내용은 비밀이 아니다 */
 const RELAYS=window.RELAYS||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
 const EN=new TextEncoder,DE=new TextDecoder;

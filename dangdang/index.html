@@ -219,7 +219,7 @@ let AV=avi(localGet('button-five-av')??Math.random()*8);
 function localGet(k){try{return localStorage.getItem(k)}catch{return null}}
 const avOf=p=>NET?(NET.ids[p]==='bot'||!NET.ids[p]?p+3:NET.ids[p]===DB.id?AV:NET.avs?.[NET.ids[p]]??p):S.mode[0]==='a'?(p?AV+p:AV):p;
 const face=p=>pic(avOf(p),HEX[side(p)]);
-const SAY=['굳','잘했어요~','기뻐요!','화나요','빡쳐요','빨리해라','깟뜨','ㅋ','뭐해?'],last={};
+const SAY=['굳','잘했어요~','기뻐요!','화나요','빡쳐요','빨리해라','깟뜨','ㅋ','뭐하냐?'],last={};
 /* 말풍선: 내 말은 왼쪽 아래 내 아바타에서, 남의 말은 위쪽 점수 칸의 아바타에서 나온다 */
 function bubble(p,k){
   const mine=p===viewer(),a=(mine?$('me'):$('score').querySelector(`[data-p="${p}"]`))?.querySelector('.av');if(!a||!SAY[k])return;
