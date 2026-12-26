@@ -1,5 +1,8 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
+<script>/* 링크로 바로 열면 게임 고르는 화면부터 보여준다. 거기서 고르고 온 탭은 그대로 둔다 */
+(()=>{let ok=true;try{if(location.search==='?go')sessionStorage.setItem('picked-mwonde',1);ok=sessionStorage.getItem('picked-mwonde')}catch{}
+if(!ok)location.replace('../'+(/^#\d{4}$/.test(location.hash)?'#mwonde-'+location.hash.slice(1):''));else if(location.search)history.replaceState(null,'',location.pathname+location.hash)})()</script>
 <title>그게 뭔데</title>
 <meta name="description" content="제시어를 그리고, 그림을 보고 맞히며 스케치북을 돌리는 온라인 그림 전달 게임. 3~8명.">
 <meta property="og:type" content="website"><meta property="og:title" content="그게 뭔데, 같이 해요!"><meta property="og:description" content="그림으로 전하고 말로 맞히기. 링크를 누르고 아이디만 만들면 참가할 수 있어요.">
@@ -131,7 +134,7 @@ function home(){const c=hash();$('app').innerHTML=HERO+`<div class="card"><h2>${
 async function act(f){if(!ID){askId(()=>act(f));return}const b=[$('mk'),$('jn')].filter(Boolean);b.forEach(x=>x.disabled=true);$('nerr').textContent='연결하는 중…';let t='';try{t=await f()||''}catch(e){t=why(e)}if($('nerr'))$('nerr').textContent=t;b.forEach(x=>x.disabled=false)}
 function lobby(){$('app').innerHTML=`<div class="card"><h2>친구를 불러요</h2><p>링크를 누르면 바로 들어와요. 방장은 이 화면을 계속 켜 두어야 해요.</p><div id="code">${V.code}</div><button class="btn go wide" id="kk">카카오톡으로 초대하기</button><button class="btn wide" id="cp">링크 복사</button><p class="err" id="nerr" role="status"></p></div>
   <div class="card" style="margin-top:12px"><div id="lst"></div>${boss()?`<label><b>그리는 시간</b><select class="txt" id="dt"><option value="60">1분</option><option value="90">1분 30초</option><option value="120">2분</option></select></label>`:''}<button class="btn go wide" id="st"></button><button class="btn wide" id="lv">방 나가기</button></div>`;
-  const u=()=>location.href.split('#')[0]+'#'+V.code,copy=async()=>{try{await navigator.clipboard.writeText(u());$('nerr').textContent='링크를 복사했어요. 대화방에 붙여넣어 주세요.'}catch{$('nerr').textContent='이 링크를 길게 눌러 복사하세요: '+u()}};
+  const u=()=>new URL('../',location.href).href+'#mwonde-'+V.code,copy=async()=>{try{await navigator.clipboard.writeText(u());$('nerr').textContent='링크를 복사했어요. 대화방에 붙여넣어 주세요.'}catch{$('nerr').textContent='이 링크를 길게 눌러 복사하세요: '+u()}};
   $('cp').onclick=copy;$('kk').onclick=async()=>{if(!navigator.share)return copy();try{await navigator.share({title:'그게 뭔데',text:'그게 뭔데 같이 해요! 링크를 누르면 바로 참가할 수 있어요.',url:u()})}catch(e){if(e.name!=='AbortError')copy()}};
   $('lv').onclick=()=>out('');if(boss()){$('dt').value=H.draw;$('dt').onchange=e=>{H.draw=+e.target.value;push()}}$('st').onclick=()=>boss()&&start();
   $('lst').onclick=e=>{const b=e.target.closest('[data-k]');if(!b||!boss())return;if(!b.dataset.s){b.dataset.s=1;b.textContent='정말 강퇴?';return}H.ban.push(b.dataset.k);H.players=H.players.filter(p=>p.id!==b.dataset.k);push()}}

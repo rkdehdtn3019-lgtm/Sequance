@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
-<script>/* 예전 초대 링크(#방번호)는 당당당으로 보낸다 */if(/^#\d{4}$/.test(location.hash))location.replace('dangdang/'+location.hash)</script>
 <title>우리끼리 게임방</title>
 <meta name="description" content="가입 없이 링크로 모여 함께 하는 게임 모음.">
 <meta property="og:type" content="website"><meta property="og:title" content="우리끼리 게임방"><meta property="og:description" content="하고 싶은 게임을 골라 친구와 바로 시작하세요.">
@@ -13,6 +12,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,"App
 main{width:min(100% - 32px,860px);margin:0 auto;padding:28px 0 40px}
 h1,h2{font-family:Jua,system-ui,sans-serif;font-weight:400;margin:0;line-height:1.1}
 h1{font-size:clamp(34px,9vw,50px)}#hi{margin:8px 0 22px}
+#inv{display:grid;gap:4px;margin:0 0 22px;padding:18px;border-radius:22px;background:var(--hi);color:var(--dark)}#inv[hidden]{display:none}#inv a{margin-top:10px;display:grid;place-content:center;min-height:54px;border-radius:14px;background:var(--deep);color:#fff;font-size:18px;font-weight:700;text-decoration:none}
 #list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
 #list a,#list div{display:flex;flex-direction:column;border-radius:22px;overflow:hidden;text-decoration:none;color:var(--dark);background:#fff8ee;box-shadow:0 7px 0 var(--deep)}
 #list a:active{transform:translateY(4px);box-shadow:0 3px 0 var(--deep)}:focus-visible{outline:3px solid var(--hi);outline-offset:3px}
@@ -22,6 +22,7 @@ section b{margin-top:8px;display:grid;place-content:center;min-height:48px;borde
 #list div{background:none;color:var(--ink);border:2.500px dashed #ffffff70;box-shadow:none;justify-content:center;text-align:center;min-height:170px}#list div section{flex:none}
 </style></head><body><main>
 <h1>우리끼리 게임방</h1><p id="hi">하고 싶은 게임을 골라주세요.</p>
+<div id="inv" hidden></div>
 <nav id="list" aria-label="게임 목록"></nav>
 </main>
 <script>
@@ -36,7 +37,11 @@ const GAMES=[
   {dir:'dangdang',name:'당당당',who:'2~6명 · 개인전, 팀전',text:'카드를 내고 말 다섯 개를 먼저 이으면 이겨요. 컴퓨터와도 할 수 있어요.',art:dangdang},
   {dir:'mwonde',name:'그게 뭔데',who:'3~8명 · 각자 폰으로',text:'제시어를 그려서 넘기면 다음 사람이 맞혀요. 마지막엔 뭐가 되어 있을까요?',art:mwonde},
 ];
-document.getElementById('list').innerHTML=GAMES.map(g=>`<a href="${g.dir}/">${g.art()}<section><h2>${g.name}</h2><small>${g.who}</small><p>${g.text}</p><b>게임하기</b></section></a>`).join('')+'<div><section><h2>다음 게임</h2><p>준비하고 있어요.</p></section></div>';
+document.getElementById('list').innerHTML=GAMES.map(g=>`<a href="${g.dir}/?go">${g.art()}<section><h2>${g.name}</h2><small>${g.who}</small><p>${g.text}</p><b>게임하기</b></section></a>`).join('')+'<div><section><h2>다음 게임</h2><p>준비하고 있어요.</p></section></div>';
+/* 초대 링크: #게임-방번호. 예전 링크(#방번호)는 당당당 */
+const invited=()=>{const m=location.hash.match(/^#(?:([a-z]+)-)?(\d{4})$/),g=m&&GAMES.find(g=>g.dir===(m[1]||'dangdang')),e=document.getElementById('inv');e.hidden=!g;
+  if(g)e.innerHTML=`<h2>「${g.name}」 초대가 왔어요</h2><p>방 번호 ${m[2]}</p><a href="${g.dir}/?go#${m[2]}">이 방에 참가하기</a>`};
+invited();addEventListener('hashchange',invited);
 try{const n=localStorage.getItem('button-five-nick');if(n)document.getElementById('hi').textContent=n+'님, 하고 싶은 게임을 골라주세요.'}catch{}
 }
 </script></body></html>

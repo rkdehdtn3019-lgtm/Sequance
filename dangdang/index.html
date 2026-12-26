@@ -1,5 +1,8 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
+<script>/* 링크로 바로 열면 게임 고르는 화면부터 보여준다. 거기서 고르고 온 탭은 그대로 둔다 */
+(()=>{let ok=true;try{if(location.search==='?go')sessionStorage.setItem('picked-dangdang',1);ok=sessionStorage.getItem('picked-dangdang')}catch{}
+if(!ok)location.replace('../'+(/^#\d{4}$/.test(location.hash)?'#dangdang-'+location.hash.slice(1):''));else if(location.search)history.replaceState(null,'',location.pathname+location.hash)})()</script>
 <title>당당당</title>
 <meta name="description" content="트럼프 카드 판에서 다섯 개를 잇는 온라인 보드게임. 2~6명, 개인전과 팀전.">
 <meta property="og:type" content="website"><meta property="og:title" content="당당당, 같이 해요!"><meta property="og:description" content="링크를 누르고 아이디만 만들면 바로 참가할 수 있어요.">
@@ -409,7 +412,7 @@ async function joinRoom(code,nick,back){
     if(!d?.ids.includes(DB.id))return no('방이 가득 찼어요. 자리가 나면 다시 눌러주세요.')}
   enter(code,ref,d)}
 $('join').onclick=()=>{const c=$('rc').value.trim();if(!/^\d{4}$/.test(c)){err('방 번호 4자리를 적어주세요.');return}act(n=>joinRoom(c,n))};
-const invite=()=>location.href.split('#')[0]+'#'+NET.code,LOCAL=location.protocol==='file:'||location.protocol==='content:';
+const invite=()=>new URL('../',location.href).href+'#dangdang-'+NET.code,LOCAL=location.protocol==='file:'||location.protocol==='content:';
 const noweb=()=>LOCAL&&(err('아직 파일로 열려 있어서 친구가 들어올 수 없어요. 인터넷에 올린 주소로 열어주세요.'),true);
 async function copyLink(t){const u=invite();try{await navigator.clipboard.writeText(u);err(t)}catch{err('이 링크를 길게 눌러 복사하세요: '+u)}}
 /* 폰의 공유 창을 연다. 카카오톡을 고르면 대화방 선택으로 넘어간다 */
